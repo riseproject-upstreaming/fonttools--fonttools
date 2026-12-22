@@ -3,9 +3,14 @@ name: Build + Deploy
 on:
   push:
     tags: ["*.*.*"]
+  pull_request:
+    branches: [main]
   # enables workflow to be run manually
   # https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_dispatch
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   # skip binary wheels for pypy (preferable to use pure-python) and 32-bit Linux
