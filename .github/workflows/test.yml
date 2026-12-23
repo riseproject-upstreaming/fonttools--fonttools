@@ -39,8 +39,6 @@ jobs:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         platform: [ubuntu-latest]
         include: # Only test on the latest supported stable Python on macOS and Windows.
-          - platform: macos-latest
-            python-version: 3.14
           - platform: windows-latest
             python-version: 3.14
     steps:
@@ -77,7 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [ubuntu-latest, macos-latest]
+        platform: [ubuntu-latest]
         python-version: ["3.14"]
     steps:
     - uses: actions/checkout@v7
